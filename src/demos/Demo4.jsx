@@ -122,6 +122,7 @@ function GoodRouteDemo() {
 function Demo4() {
   const [searchParams, setSearchParams] = useSearchParams()
   const type = searchParams.get('type') || 'bad'
+  const [isInstructionsExpanded, setIsInstructionsExpanded] = useState(false)
 
   const handleTypeChange = (newType) => {
     setSearchParams({ type: newType })
@@ -135,7 +136,47 @@ function Demo4() {
       </div>
 
       <div className="instructions">
-        <h3> </h3>
+        <button
+          onClick={() => setIsInstructionsExpanded(!isInstructionsExpanded)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.75rem 1rem',
+            background: '#2a2a2a',
+            border: '1px solid #3a3a3a',
+            borderRadius: '6px',
+            color: '#fff',
+            cursor: 'pointer',
+            fontSize: '1rem',
+            fontWeight: '500',
+            width: '100%',
+            justifyContent: 'space-between',
+            transition: 'background 0.2s'
+          }}
+          onMouseEnter={(e) => e.target.style.background = '#3a3a3a'}
+          onMouseLeave={(e) => e.target.style.background = '#2a2a2a'}
+        >
+          <span>View</span>
+          <span
+            style={{
+              transform: isInstructionsExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.3s ease',
+              display: 'inline-block'
+            }}
+          >
+            ▼
+          </span>
+        </button>
+        <div
+          style={{
+            maxHeight: isInstructionsExpanded ? '2000px' : '0',
+            overflow: 'hidden',
+            transition: 'max-height 0.3s ease, padding 0.3s ease',
+            paddingTop: isInstructionsExpanded ? '1rem' : '0'
+          }}
+        >
+          <h3> </h3>
         <div style={{ 
           padding: '1rem', 
           background: '#2a1a1a', 
@@ -164,6 +205,7 @@ function Demo4() {
           <li>Observe: Heavy chunk NOT present, smaller bundle</li>
           <li>Click <strong>"Load Heavy (Lazy)"</strong> → See new JS chunk appear</li>
         </ol>
+        </div>
       </div>
 
       <div style={{ 

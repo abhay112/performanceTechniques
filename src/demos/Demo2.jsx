@@ -8,7 +8,7 @@ function BadHeavyComputation() {
   const handleHeavyWork = () => {
     setIsLoading(true)
     
-    // This blocks the main thread
+
     let sum = 0
     for (let i = 0; i < 100000000; i++) {
       sum += i
@@ -217,6 +217,7 @@ function WebWorkerComputation() {
 
 function Demo2() {
   const [version, setVersion] = useState('bad')
+  const [isInstructionsExpanded, setIsInstructionsExpanded] = useState(false)
   
   return (
     <div className="demo-wrapper">
@@ -226,15 +227,56 @@ function Demo2() {
       </div>
 
       <div className="instructions">
-        <h3></h3>
-        <ul>
-          <li>Open Chrome DevTools Performance tab</li>
-          <li>Start recording</li>
-          <li>Click "Run Heavy Computation" and try clicking other buttons</li>
-          <li>Stop recording - see the long task blocking main thread</li>
-          <li>Switch to "Chunked" version - notice UI stays responsive</li>
-          <li>Try Web Worker version - completely non-blocking</li>
-        </ul>
+        <button
+          onClick={() => setIsInstructionsExpanded(!isInstructionsExpanded)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.75rem 1rem',
+            background: '#2a2a2a',
+            border: '1px solid #3a3a3a',
+            borderRadius: '6px',
+            color: '#fff',
+            cursor: 'pointer',
+            fontSize: '1rem',
+            fontWeight: '500',
+            width: '100%',
+            justifyContent: 'space-between',
+            transition: 'background 0.2s'
+          }}
+          onMouseEnter={(e) => e.target.style.background = '#3a3a3a'}
+          onMouseLeave={(e) => e.target.style.background = '#2a2a2a'}
+        >
+          <span>View</span>
+          <span
+            style={{
+              transform: isInstructionsExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.3s ease',
+              display: 'inline-block'
+            }}
+          >
+            ▼
+          </span>
+        </button>
+        <div
+          style={{
+            maxHeight: isInstructionsExpanded ? '2000px' : '0',
+            overflow: 'hidden',
+            transition: 'max-height 0.3s ease, padding 0.3s ease',
+            paddingTop: isInstructionsExpanded ? '1rem' : '0'
+          }}
+        >
+          <h3></h3>
+          <ul>
+            <li>Open Chrome DevTools Performance tab</li>
+            <li>Start recording</li>
+            <li>Click "Run Heavy Computation" and try clicking other buttons</li>
+            <li>Stop recording - see the long task blocking main thread</li>
+            <li>Switch to "Chunked" version - notice UI stays responsive</li>
+            <li>Try Web Worker version - completely non-blocking</li>
+          </ul>
+        </div>
       </div>
 
       <div className="toggle-container">

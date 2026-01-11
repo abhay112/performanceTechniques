@@ -352,6 +352,7 @@ function GoodApiProcessing() {
 
 function Demo3() {
   const [version, setVersion] = useState('bad')
+  const [isInstructionsExpanded, setIsInstructionsExpanded] = useState(false)
   
   return (
     <div className="demo-wrapper">
@@ -361,18 +362,59 @@ function Demo3() {
       </div>
 
       <div className="instructions">
-        <h3></h3>
-        <ul>
-          <li>Open <strong>Chrome DevTools → Performance</strong> tab</li>
-          <li><strong>Start recording</strong> (circle icon)</li>
-          <li>Click "Fetch & Process Data" in Bad version</li>
-          <li><strong>Stop recording</strong> - analyze the timeline</li>
-          <li><strong>Identify Main Thread:</strong> Look for the "Main" track (yellow bar shows main thread work)</li>
-          <li><strong>Long Task:</strong> Any task &gt;50ms on Main track = blocks UI</li>
-          <li>Switch to Good version and repeat - processing runs in Web Worker (separate thread)</li>
-          <li><strong>Compare:</strong> Bad = long yellow bar on Main (heavy processing), 
-            Good = Worker track below Main shows heavy processing, Main has only small bars (state updates)</li>
-        </ul>
+        <button
+          onClick={() => setIsInstructionsExpanded(!isInstructionsExpanded)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.75rem 1rem',
+            background: '#2a2a2a',
+            border: '1px solid #3a3a3a',
+            borderRadius: '6px',
+            color: '#fff',
+            cursor: 'pointer',
+            fontSize: '1rem',
+            fontWeight: '500',
+            width: '100%',
+            justifyContent: 'space-between',
+            transition: 'background 0.2s'
+          }}
+          onMouseEnter={(e) => e.target.style.background = '#3a3a3a'}
+          onMouseLeave={(e) => e.target.style.background = '#2a2a2a'}
+        >
+          <span>View</span>
+          <span
+            style={{
+              transform: isInstructionsExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.3s ease',
+              display: 'inline-block'
+            }}
+          >
+            ▼
+          </span>
+        </button>
+        <div
+          style={{
+            maxHeight: isInstructionsExpanded ? '2000px' : '0',
+            overflow: 'hidden',
+            transition: 'max-height 0.3s ease, padding 0.3s ease',
+            paddingTop: isInstructionsExpanded ? '1rem' : '0'
+          }}
+        >
+          <h3></h3>
+          <ul>
+            <li>Open <strong>Chrome DevTools → Performance</strong> tab</li>
+            <li><strong>Start recording</strong> (circle icon)</li>
+            <li>Click "Fetch & Process Data" in Bad version</li>
+            <li><strong>Stop recording</strong> - analyze the timeline</li>
+            <li><strong>Identify Main Thread:</strong> Look for the "Main" track (yellow bar shows main thread work)</li>
+            <li><strong>Long Task:</strong> Any task &gt;50ms on Main track = blocks UI</li>
+            <li>Switch to Good version and repeat - processing runs in Web Worker (separate thread)</li>
+            <li><strong>Compare:</strong> Bad = long yellow bar on Main (heavy processing), 
+              Good = Worker track below Main shows heavy processing, Main has only small bars (state updates)</li>
+          </ul>
+        </div>
       </div>
 
       <div className="toggle-container">

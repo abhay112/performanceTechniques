@@ -156,6 +156,7 @@ function GoodLargeList() {
 function Demo5() {
   const [version, setVersion] = useState('bad');
   const [itemCount, setItemCount] = useState(10000);
+  const [isInstructionsExpanded, setIsInstructionsExpanded] = useState(false);
   
   return (
     <div className="demo-wrapper">
@@ -165,16 +166,57 @@ function Demo5() {
       </div>
 
       <div className="instructions">
-        <h3> </h3>
-        <ul>
-          <li>Open <strong>Chrome DevTools → Performance</strong> tab</li>
-          <li>Start recording</li>
-          <li>Try scrolling the Bad version - notice janky scrolling, FPS drops</li>
-          <li>Stop recording - see frame drops and long tasks</li>
-          <li>Switch to Good version - scroll smoothly</li>
-          <li>Record again - see consistent 60fps</li>
-          <li>Inspect DOM - Bad version has thousands of nodes, Good version has ~10</li>
-        </ul>
+        <button
+          onClick={() => setIsInstructionsExpanded(!isInstructionsExpanded)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.75rem 1rem',
+            background: '#2a2a2a',
+            border: '1px solid #3a3a3a',
+            borderRadius: '6px',
+            color: '#fff',
+            cursor: 'pointer',
+            fontSize: '1rem',
+            fontWeight: '500',
+            width: '100%',
+            justifyContent: 'space-between',
+            transition: 'background 0.2s'
+          }}
+          onMouseEnter={(e) => e.target.style.background = '#3a3a3a'}
+          onMouseLeave={(e) => e.target.style.background = '#2a2a2a'}
+        >
+          <span>View</span>
+          <span
+            style={{
+              transform: isInstructionsExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.3s ease',
+              display: 'inline-block'
+            }}
+          >
+            ▼
+          </span>
+        </button>
+        <div
+          style={{
+            maxHeight: isInstructionsExpanded ? '2000px' : '0',
+            overflow: 'hidden',
+            transition: 'max-height 0.3s ease, padding 0.3s ease',
+            paddingTop: isInstructionsExpanded ? '1rem' : '0'
+          }}
+        >
+          <h3> </h3>
+          <ul>
+            <li>Open <strong>Chrome DevTools → Performance</strong> tab</li>
+            <li>Start recording</li>
+            <li>Try scrolling the Bad version - notice janky scrolling, FPS drops</li>
+            <li>Stop recording - see frame drops and long tasks</li>
+            <li>Switch to Good version - scroll smoothly</li>
+            <li>Record again - see consistent 60fps</li>
+            <li>Inspect DOM - Bad version has thousands of nodes, Good version has ~10</li>
+          </ul>
+        </div>
       </div>
 
       <div className="toggle-container">
