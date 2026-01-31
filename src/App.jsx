@@ -7,6 +7,7 @@ import Demo4 from './demos/Demo4'
 import Demo5 from './demos/Demo5'
 import Demo6 from './demos/Demo6'
 import Demo7 from './demos/Demo7'
+import Demo8 from './demos/Demo8'
 
 function Navigation() {
   const location = useLocation()
@@ -19,6 +20,7 @@ function Navigation() {
     { path: '/demo5', label: 'Demo 5: Large List Rendering', description: 'Virtualization' },
     { path: '/demo6', label: 'Demo 6: Bundle Size Impact', description: 'Tree Shaking' },
     { path: '/demo7', label: 'Demo 7: Perceived Performance', description: 'Optimistic UI' },
+    { path: '/demo8', label: 'Demo 8: Memory Management', description: 'Memory Leaks & DevTools' },
   ]
 
   return (
@@ -86,6 +88,7 @@ function App() {
             <Route path="/demo5" element={<Demo5 />} />
             <Route path="/demo6" element={<Demo6 />} />
             <Route path="/demo7" element={<Demo7 />} />
+            <Route path="/demo8" element={<Demo8 />} />
           </Routes>
         </main>
       </div>
